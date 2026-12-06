@@ -1,0 +1,42 @@
+test_all_workspace_pages_render (test_app.ApplicationTests.test_all_workspace_pages_render) ... ok
+test_blueprint_validation_and_preselection (test_app.ApplicationTests.test_blueprint_validation_and_preselection) ... ok
+test_cloud_configuration_rejects_secret_keys (test_app.ApplicationTests.test_cloud_configuration_rejects_secret_keys) ... ok
+test_csv_exports_include_template_and_escape_formulas (test_app.ApplicationTests.test_csv_exports_include_template_and_escape_formulas) ... ok
+test_csv_import_is_atomic_and_validates_duplicates (test_app.ApplicationTests.test_csv_import_is_atomic_and_validates_duplicates) ... ok
+test_failed_generation_creates_no_partial_record (test_app.ApplicationTests.test_failed_generation_creates_no_partial_record) ... ok
+test_filter_search_and_escape_html (test_app.ApplicationTests.test_filter_search_and_escape_html) ... ok
+test_generation_persists_balanced_snapshot_and_usage (test_app.ApplicationTests.test_generation_persists_balanced_snapshot_and_usage) ... ok
+test_instructor_isolation_and_chair_read_only_review (test_app.ApplicationTests.test_instructor_isolation_and_chair_read_only_review) ... ok
+test_local_storage_survives_restart (test_app.ApplicationTests.test_local_storage_survives_restart) ... ok
+test_login_redirect_csrf_and_logout (test_app.ApplicationTests.test_login_redirect_csrf_and_logout) ... ok
+test_print_student_copy_contains_no_hidden_answers (test_app.ApplicationTests.test_print_student_copy_contains_no_hidden_answers) ... ok
+test_question_edit_archive_restore_and_duplicate_rejection (test_app.ApplicationTests.test_question_edit_archive_restore_and_duplicate_rejection) ... ok
+test_topic_capitalization_reuses_existing_topic (test_app.ApplicationTests.test_topic_capitalization_reuses_existing_topic) ... ok
+test_unknown_routes_security_headers_and_bad_imports (test_app.ApplicationTests.test_unknown_routes_security_headers_and_bad_imports) ... ok
+test_disjoint_sets_and_archived_exclusion (test_generator.GeneratorTests.test_disjoint_sets_and_archived_exclusion) ... ok
+test_distinct_set_failure_has_a_clear_message (test_generator.GeneratorTests.test_distinct_set_failure_has_a_clear_message) ... ok
+test_exact_balance_unique_questions_and_correct_shuffled_keys (test_generator.GeneratorTests.test_exact_balance_unique_questions_and_correct_shuffled_keys) ... ok
+test_invalid_specifications (test_generator.GeneratorTests.test_invalid_specifications) ... ok
+test_question_validation (test_generator.GeneratorTests.test_question_validation) ... ok
+test_shortage_fails_before_producing_any_exam (test_generator.GeneratorTests.test_shortage_fails_before_producing_any_exam) ... ok
+test_snapshots_are_detached_from_mutable_bank (test_generator.GeneratorTests.test_snapshots_are_detached_from_mutable_bank) ... ok
+test_bad_row_is_logged_and_nothing_is_imported (test_pipeline_api.PipelineApiTests.test_bad_row_is_logged_and_nothing_is_imported) ... ok
+test_cloud_adapter_mocks_success_failure_and_pagination (test_pipeline_api.PipelineApiTests.test_cloud_adapter_mocks_success_failure_and_pagination) ... ok
+test_custom_storage_exception (test_pipeline_api.PipelineApiTests.test_custom_storage_exception) ... ok
+test_documentation_and_pipeline_page (test_pipeline_api.PipelineApiTests.test_documentation_and_pipeline_page) ... F:\Desktop\activities\cs_py\tests\test_pipeline_api.py:146: ResourceWarning: unclosed file <_io.BufferedReader name='F:\\Desktop\\activities\\cs_py\\static/architecture.html'>
+  self.assertEqual(self.client.get(url).status_code,200)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F:\Desktop\activities\cs_py\tests\test_pipeline_api.py:146: ResourceWarning: unclosed file <_io.BufferedReader name='F:\\Desktop\\activities\\cs_py\\static/compare.html'>
+  self.assertEqual(self.client.get(url).status_code,200)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_each_stage_positive_negative_and_boundary (test_pipeline_api.PipelineApiTests.test_each_stage_positive_negative_and_boundary) ... ok
+test_json_crud_csrf_validation_and_ownership (test_pipeline_api.PipelineApiTests.test_json_crud_csrf_validation_and_ownership) ... ok
+test_pipeline_logs_stages_removes_duplicates_and_stores_once (test_pipeline_api.PipelineApiTests.test_pipeline_logs_stages_removes_duplicates_and_stores_once) ... ok
+test_registration_login_hashing_and_safe_session (test_pipeline_api.PipelineApiTests.test_registration_login_hashing_and_safe_session) ... ok
+test_trivia_success_cache_and_failure_are_mocked (test_pipeline_api.PipelineApiTests.test_trivia_success_cache_and_failure_are_mocked) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 4.817s
+
+OK

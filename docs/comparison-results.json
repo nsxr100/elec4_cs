@@ -1,0 +1,20 @@
+{
+  "baseline_provenance": "Created now for comparison; not historic project evidence.",
+  "results": [
+    {
+      "case": "valid one-item exam",
+      "baseline": "PASS",
+      "engineered": "PASS"
+    },
+    {
+      "case": "reject insufficient unique questions",
+      "baseline": "FAIL",
+      "engineered": "PASS"
+    },
+    {
+      "case": "reject negative count",
+      "baseline": "FAIL",
+      "engineered": "PASS"
+    }
+  ]
+}

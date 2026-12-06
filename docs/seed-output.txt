@@ -1,0 +1,2 @@
+{'blueprints': 20, 'exams': 20, 'pipeline_runs': 21, 'profiles': 40, 'questions': 760}
+20 instructors + 20 chairs. Login: instructor01@example.test or chair01@example.test / StudyOnly!2026

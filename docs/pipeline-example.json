@@ -1,0 +1,57 @@
+{
+  "owner_id": "11111111-1111-4111-8111-111111111111",
+  "started_at": "2026-12-06T13:11:43.360758+00:00",
+  "status": "done",
+  "stages": [
+    {
+      "name": "Acquire",
+      "records_in": 0,
+      "records_out": 20,
+      "status": "done",
+      "milliseconds": 0.081
+    },
+    {
+      "name": "Validate",
+      "records_in": 20,
+      "records_out": 20,
+      "status": "done",
+      "milliseconds": 0.089
+    },
+    {
+      "name": "Clean",
+      "records_in": 20,
+      "records_out": 20,
+      "status": "done",
+      "milliseconds": 4.004
+    },
+    {
+      "name": "Process",
+      "records_in": 20,
+      "records_out": 20,
+      "status": "done",
+      "milliseconds": 0.015
+    },
+    {
+      "name": "Store",
+      "records_in": 20,
+      "records_out": 20,
+      "status": "done",
+      "milliseconds": 151.185
+    },
+    {
+      "name": "Serve / visualize",
+      "records_in": 20,
+      "records_out": 20,
+      "status": "done",
+      "milliseconds": 0.014
+    }
+  ],
+  "rejected": [],
+  "summary": {
+    "imported": 20,
+    "topics": [
+      "Pipeline practice"
+    ],
+    "hierarchy_items": 20
+  }
+}
