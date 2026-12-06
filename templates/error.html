@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon %}{% block title %}Request notice{% endblock %}{% block content %}<div class="empty error-page"><span class="note-icon">{{ icon('info',34) }}</span><h1>{{ title }}</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('dashboard') }}">Return to workspace</a></div>{% endblock %}

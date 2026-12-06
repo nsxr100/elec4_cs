@@ -1,0 +1,1 @@
+document.querySelector('#theme').addEventListener('click',()=>{document.body.classList.toggle('dark');document.querySelector('#theme').setAttribute('aria-pressed',document.body.classList.contains('dark'));});
