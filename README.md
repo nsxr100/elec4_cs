@@ -6,7 +6,7 @@ Folio — Exam Item Bank & Randomized Test Generator
 
 ELEC 4 · CS-10 · IV-BSIT C. **Live URL: not deployed (intentionally deferred).**
 
-Repository: https://github.com/nsxr100/folio-cs10-elec4 · Implementation branch: `requirements-completion`. Local implementation and tests are ready for review; cloud credentials and real provider verification are pending.
+Repository: https://github.com/nsxr100/folio-cs10-elec4 · Implementation branch: `requirements-completion`. [Review PR](https://github.com/nsxr100/folio-cs10-elec4/pull/1) is open for genuine teammate review before merge. Local implementation and tests are ready for review; cloud credentials and real provider verification are pending.
 
 ## 2. Problem, objectives and users
 
