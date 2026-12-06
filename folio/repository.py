@@ -12,7 +12,9 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 class StorageError(RuntimeError):
-    pass
+    def __init__(self, message, status=503):
+        super().__init__(message)
+        self.status = status
 
 
 class ClosingConnection(sqlite3.Connection):
@@ -30,6 +32,7 @@ class LocalRepository:
         with self.connect() as db:
             db.execute('create table if not exists documents (collection text, id text, owner_id text, payload text not null, primary key(collection,id))')
             db.execute('create table if not exists auth_sessions (id text primary key, payload text not null)')
+            db.execute("create unique index if not exists local_question_prompt_owner on documents(owner_id, lower(trim(json_extract(payload,'$.prompt')))) where collection='questions'")
             exists = db.execute("select 1 from documents where collection='profiles'").fetchone()
         if not exists:
             for identity, name, role, email in [(INSTRUCTOR, 'Mara Santos', 'instructor', 'mara@demo.local'), (CHAIR, 'Dean Rivera', 'chair', 'dean@demo.local'), (OTHER, 'Leo Cruz', 'instructor', 'leo@demo.local')]:
@@ -71,14 +74,17 @@ class LocalRepository:
                 profile = {'id': identity, 'owner_id': identity, 'name': name, 'email': email.casefold(), 'role': 'instructor', 'password_hash': generate_password_hash(password)}
                 db.execute("insert into documents values ('profiles',?,?,?)", (identity, identity, json.dumps(profile)))
             except sqlite3.IntegrityError as error:
-                raise StorageError('This email is already registered.') from error
+                raise StorageError('This email is already registered.', 409) from error
         return profile
     def insert_many(self, table, rows):
         if table not in TABLES:
             raise StorageError('Unknown collection.')
         results = [{'id': str(uuid.uuid4()), 'created_at': now(), **row} for row in rows]
-        with self.connect() as db:
-            db.executemany('insert into documents(collection,id,owner_id,payload) values(?,?,?,?)', [(table, row['id'], row['owner_id'], json.dumps(row)) for row in results])
+        try:
+            with self.connect() as db:
+                db.executemany('insert into documents(collection,id,owner_id,payload) values(?,?,?,?)', [(table, row['id'], row['owner_id'], json.dumps(row)) for row in results])
+        except sqlite3.IntegrityError as error:
+            raise StorageError('A record with this identity or question prompt already exists. No rows were imported.', 409) from error
         return results
     def insert(self, table, row):
         return self.insert_many(table, [row])[0]

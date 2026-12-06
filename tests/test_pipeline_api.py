@@ -121,6 +121,11 @@ class PipelineApiTests(unittest.TestCase):
 
     def test_custom_storage_exception(self):
         with self.assertRaises(StorageError):self.repo.list('unknown',self.user)
+        count=len(self.repo.list('questions',self.user))
+        duplicate={k:v for k,v in seed_records()[0].items() if k!='id'}
+        with self.assertRaises(StorageError):
+            self.repo.insert_many('questions',[{**self.question,'id':'atomic-new'},duplicate])
+        self.assertEqual(len(self.repo.list('questions',self.user)),count)
 
     def test_cloud_adapter_mocks_success_failure_and_pagination(self):
         repository=SupabaseRepository('https://example.test','fake-publishable','fake-token')

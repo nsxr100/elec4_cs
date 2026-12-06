@@ -403,7 +403,7 @@ def create_app(config=None):
     @app.errorhandler(StorageError)
     def storage_error(error):
         if request.path.startswith('/api/'):
-            return {'error': str(error)}, 503
+            return {'error': str(error)}, error.status
         return render_template('error.html', title='We could not load your workspace', message=str(error)), 503
     @app.errorhandler(400)
     @app.errorhandler(403)
