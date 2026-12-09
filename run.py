@@ -1,7 +1,7 @@
 """Local entry point. All server logic and test generation run in Python."""
 import os
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(override=False)
 from folio.app import create_app
 from waitress import serve
 

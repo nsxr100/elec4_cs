@@ -1,12 +1,17 @@
-# Folio — Exam Item Bank & Randomized Test Generator
+# Folio â€” Exam Item Bank & Randomized Test Generator
 
 ## 1. Project and live URL
 
-Folio — Exam Item Bank & Randomized Test Generator
+Render preparation: [deployment guide](docs/DEPLOYMENT-HANDOFF.md) and
+[render.yaml](render.yaml). Cloud mode now stores sessions privately in PostgreSQL;
+set SESSION_DATABASE_URL after applying migration 003. No live deployment yet.
 
-ELEC 4 · CS-10 · IV-BSIT C. **Live URL: not deployed (intentionally deferred).**
 
-Repository: https://github.com/nsxr100/folio-cs10-elec4 · Implementation branch: `requirements-completion`. [Review PR](https://github.com/nsxr100/folio-cs10-elec4/pull/1) is open for genuine teammate review before merge. Local implementation and tests are ready for review; cloud credentials and real provider verification are pending.
+Folio â€” Exam Item Bank & Randomized Test Generator
+
+ELEC 4 Â· CS-10 Â· IV-BSIT C. **Live URL: not deployed (intentionally deferred).**
+
+Repository: https://github.com/nsxr100/folio-cs10-elec4 Â· Implementation branch: `requirements-completion`. [Review PR](https://github.com/nsxr100/folio-cs10-elec4/pull/1) is open for genuine teammate review before merge. Local implementation and tests are ready for review; cloud credentials and real provider verification are pending.
 
 ## 2. Problem, objectives and users
 
@@ -14,7 +19,7 @@ Instructors need reusable question banks and balanced test versions without leak
 
 ## 3. Features and screenshots
 
-Question bank; reusable specifications; 1–4 randomized test sets; remapped answer keys; immutable history; CSV import/export; printable student/key copies; staged import; reviewed external sample import; local hashed-password registration.
+Question bank; reusable specifications; 1â€“4 randomized test sets; remapped answer keys; immutable history; CSV import/export; printable student/key copies; staged import; reviewed external sample import; local hashed-password registration.
 
 ![Desktop](docs/evidence/after-desktop.png)
 
@@ -106,17 +111,17 @@ Authenticate through /login with cookies. GET /api/session returns a CSRF token.
 
 | Method | Path | Required role | Request | Example response shape | Description |
 |---|---|---|---|---|---|
-| GET | /api/session | Public | — | {user,csrf} | Session and CSRF token |
-| GET | /api/questions | Instructor / chair | — | [{id,topic,prompt,...}] | Own bank; chair read access |
-| GET | /api/questions/:id | Instructor / chair | — | {id,...question} | Question detail |
+| GET | /api/session | Public | â€” | {user,csrf} | Session and CSRF token |
+| GET | /api/questions | Instructor / chair | â€” | [{id,topic,prompt,...}] | Own bank; chair read access |
+| GET | /api/questions/:id | Instructor / chair | â€” | {id,...question} | Question detail |
 | POST | /api/questions | Authenticated owner | {topic,difficulty,prompt,options:[4 strings],correct:0..3,explanation} | {id,...question} | Create question |
 | PUT | /api/questions/:id | Owner | Complete question fields | {id,...question} | Edit question |
-| DELETE | /api/questions/:id | Owner | — | 204, no body | Archive, preserving exam snapshots |
-| GET | /api/blueprints | Instructor / chair | — | [{id,specification,...}] | List reusable plans |
+| DELETE | /api/questions/:id | Owner | â€” | 204, no body | Archive, preserving exam snapshots |
+| GET | /api/blueprints | Instructor / chair | â€” | [{id,specification,...}] | List reusable plans |
 | POST | /api/blueprints | Authenticated owner | {title,description,specification:[{topic,easy,medium,hard}]} | {id,...blueprint} | Create plan |
-| GET | /api/exams | Instructor / chair | — | [{id,sets,...}] | Saved immutable exams |
+| GET | /api/exams | Instructor / chair | â€” | [{id,sets,...}] | Saved immutable exams |
 | POST | /api/exams | Authenticated owner | {title,course,specification,variants,shuffle,disjoint,duration,points,instructions} | {id,sets,...} | Validate and generate |
-| GET | /api/pipeline/runs | Instructor / chair | — | [{status,stages,rejected,summary,...}] | Latest authorized reports |
+| GET | /api/pipeline/runs | Instructor / chair | â€” | [{status,stages,rejected,summary,...}] | Latest authorized reports |
 | POST | /api/pipeline/import | Authenticated owner | {rows:[question objects]} or {rows:"CSV text"} | {status,stages,rejected,summary,...} | Run staged import |
 | POST | /api/trivia/preview | Authenticated | {amount:1..20} | {source,license,questions:[]} | Preview cached external questions before review |
 
@@ -144,6 +149,8 @@ Open http://127.0.0.1:5000. If using an activated environment, use `python` dire
 
 | Variable | Default / purpose |
 |---|---|
+| SESSION_DATABASE_URL | Required in Supabase mode; restricted private session-store connection |
+| DATA_DIR | Optional local runtime directory |
 | DATA_MODE | demo |
 | HOST | 127.0.0.1 |
 | PORT | 5000 |
@@ -172,7 +179,7 @@ Local seed: `python -m scripts.seed`. Non-destructive and repeatable; existing r
 
 Fresh presentation seed counts: profiles: 40 (20 instructors, 20 chairs); questions: 740+; blueprints: 20; exams: 20; pipeline_runs: 20+. Subsequent real usage increases counts.
 
-Test login: `instructor01@example.test` or `chair01@example.test`; password `StudyOnly!2026`. Accounts 01–20 exist per role; passwords are hashed. These credentials belong only to fictional local/test users. Built-in quick demo identities remain available.
+Test login: `instructor01@example.test` or `chair01@example.test`; password `StudyOnly!2026`. Accounts 01â€“20 exist per role; passwords are hashed. These credentials belong only to fictional local/test users. Built-in quick demo identities remain available.
 
 Cloud seed: `python -m scripts.cloud_seed` on a dedicated test project, with SUPABASE_SEED_SECRET and SEED_CONFIRM=DEDICATED_TEST_PROJECT supplied locally. Cloud seeding is prepared, not executed or verified without your project. Existing account passwords are not overwritten.
 

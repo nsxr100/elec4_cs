@@ -15,3 +15,5 @@ Instructor / chair accounts 01–20: instructor01@example.test or chair01@exampl
 Read docs/REQUIREMENTS-STATUS.md for what is verified and what still needs your accounts or personal group work. Open /architecture and /compare and /pipeline. Presentation outline and local HTML slides: docs/PRESENTATION.md and docs/presentation.html.
 
 Do not treat local simulated payments or mock tests as live provider evidence. No deployment has been made.
+
+For Render + Supabase setup, follow docs/DEPLOYMENT-HANDOFF.md. The Blueprint is render.yaml. Cloud sessions require migration 003 and SESSION_DATABASE_URL.

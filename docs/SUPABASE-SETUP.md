@@ -7,7 +7,9 @@ The app is fully usable in local demo mode before you create a project.
    `folio_` as an additional separation measure.
 2. Run `supabase/schema.sql` once in the project's SQL Editor. Use a fresh database;
    this is an initial schema, not a destructive or idempotent upgrade script.
-   Next apply `supabase/migrations/002-pipeline.sql` for private pipeline run reports.
+   Next apply `supabase/migrations/002-pipeline.sql` for private pipeline run reports
+and `supabase/migrations/003-sessions.sql` for private durable login sessions.
+Follow DEPLOYMENT-HANDOFF.md to set the restricted session role password and SESSION_DATABASE_URL.
 3. Copy `.env.example` to `.env` and fill in your project URL and publishable/anon key:
 
    ```dotenv
@@ -17,6 +19,7 @@ The app is fully usable in local demo mode before you create a project.
    SUPABASE_URL=https://YOUR_PROJECT.supabase.co
    SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
    SECRET_KEY=REPLACE_WITH_A_LONG_RANDOM_VALUE
+   SESSION_DATABASE_URL=YOUR_RESTRICTED_SESSION_ROLE_POOLER_URL
    COOKIE_SECURE=0
    ```
 
@@ -56,7 +59,7 @@ The app is fully usable in local demo mode before you create a project.
 - Question updates are restricted to their owner and specific editable columns.
 - Saved exam rows have no normal-client update or delete grant.
 - The server verifies the Auth user with Supabase before trusting their identity.
-- Access/refresh tokens are stored in the local server-side session database. The signed,
+- Access/refresh tokens are stored in the private PostgreSQL server-side session table. The signed,
   HttpOnly browser cookie contains only an opaque session ID and CSRF token, not those tokens.
 - Tokens are refreshed server-side. Login expires after eight hours; sign in again afterward.
 
@@ -80,7 +83,7 @@ test project with SUPABASE_SEED_SECRET and SEED_CONFIRM=DEDICATED_TEST_PROJECT s
 This separate administration command may create test users and promote the fictional chair
 accounts. The Flask app never uses that admin credential. Never share the key or commit it.
 
-For shared hosting, provide persistent PRIVATE storage for the runtime SQLite session file,
-set HOST appropriately, and keep one application instance unless you replace that session
-store with a shared implementation. The sample login limiter is process-local. Configure
-proper per-user/per-client abuse protection and trusted proxy handling for a public deployment.
+For Render deployment, follow [DEPLOYMENT-HANDOFF.md](DEPLOYMENT-HANDOFF.md).
+Cloud login sessions now use private PostgreSQL storage, not local SQLite.
+Demo mode continues to use SQLite locally. Public login abuse controls remain
+necessary before broad public use; the classroom login limiter is process-local.

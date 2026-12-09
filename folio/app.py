@@ -13,12 +13,13 @@ import requests
 from flask import Flask, render_template, request, redirect, url_for, session, g, flash, abort, Response, send_from_directory
 from .repository import LocalRepository, SupabaseRepository, StorageError, now
 from .generator import TestGenerator, ValidationError, validate_question, validate_specification, clean_text, integer, DIFFICULTIES
+from .sessions import PostgresSessionStore
 from .seed import INSTRUCTOR, CHAIR, DEFAULT_SPEC
 
 def create_app(config=None):
     root = Path(__file__).resolve().parents[1]
     app = Flask(__name__, template_folder=str(root/'templates'), static_folder=str(root/'static'))
-    app.config.update(DATA_MODE=os.getenv('DATA_MODE', 'demo'), DATA_DIR=str(root/'data'), SECRET_KEY=os.getenv('SECRET_KEY'), SUPABASE_URL=os.getenv('SUPABASE_URL', ''), SUPABASE_PUBLISHABLE_KEY=os.getenv('SUPABASE_PUBLISHABLE_KEY', ''), MAX_CONTENT_LENGTH=512*1024, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=os.getenv('COOKIE_SECURE') == '1', PERMANENT_SESSION_LIFETIME=timedelta(hours=8), TESTING=False)
+    app.config.update(DATA_MODE=os.getenv('DATA_MODE', 'demo'), DATA_DIR=os.getenv('DATA_DIR') or str(root/'data'), SESSION_DATABASE_URL=os.getenv('SESSION_DATABASE_URL', ''), SECRET_KEY=os.getenv('SECRET_KEY'), SUPABASE_URL=os.getenv('SUPABASE_URL', ''), SUPABASE_PUBLISHABLE_KEY=os.getenv('SUPABASE_PUBLISHABLE_KEY', ''), MAX_CONTENT_LENGTH=512*1024, SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=os.getenv('COOKIE_SECURE') == '1', PERMANENT_SESSION_LIFETIME=timedelta(hours=8), TESTING=False)
     if config:
         app.config.update(config)
     if app.config['DATA_MODE'] not in ('demo', 'supabase'):
@@ -45,8 +46,12 @@ def create_app(config=None):
                     raise RuntimeError('Use the anon key, not service_role.')
             except (ValueError, KeyError):
                 raise RuntimeError('Invalid Supabase key.')
-    local = LocalRepository(data_dir/'folio.sqlite')
+    if app.config['DATA_MODE'] == 'supabase' and not app.config['SESSION_DATABASE_URL']:
+        raise RuntimeError('Set SESSION_DATABASE_URL to the private PostgreSQL session store.')
+    local = LocalRepository(data_dir/'folio.sqlite') if app.config['DATA_MODE'] == 'demo' else None
+    session_store = local if local else PostgresSessionStore(app.config['SESSION_DATABASE_URL'])
     app.extensions['repository'] = local
+    app.extensions['session_store'] = session_store
     login_attempts = defaultdict(list)
 
     def cloud_auth(endpoint, data=None, method='POST', token=None):
@@ -73,7 +78,7 @@ def create_app(config=None):
         if request.method in ('POST', 'PUT', 'PATCH', 'DELETE') and not secrets.compare_digest(session['csrf'], request.headers.get('X-CSRF-Token', request.form.get('csrf', ''))):
             abort(400, 'The form expired. Reload the page and try again.')
         sid = session.get('sid')
-        saved = local.get_session(sid) if sid else None
+        saved = session_store.get_session(sid) if sid else None
         if saved and saved.get('expires', 0) > time.time():
             if app.config['DATA_MODE'] == 'demo':
                 g.user = local.profile(saved['user_id'])
@@ -82,17 +87,17 @@ def create_app(config=None):
                     if saved.get('token_expires', 0) < time.time() + 60:
                         tokens = cloud_auth('token?grant_type=refresh_token', {'refresh_token': saved['refresh_token']})
                         saved.update(access_token=tokens['access_token'], refresh_token=tokens['refresh_token'], token_expires=time.time()+tokens['expires_in'])
-                        local.save_session(sid, saved)
+                        session_store.save_session(sid, saved)
                     auth_user = cloud_auth('user', method='GET', token=saved['access_token'])
                     g.repo = SupabaseRepository(app.config['SUPABASE_URL'], key, saved['access_token'])
                     profiles = g.repo.query('GET', 'profiles', params={'id': f'eq.{auth_user["id"]}', 'select': '*'})
                     g.user = profiles[0] if profiles else None
                 except (StorageError, ValidationError):
                     flash('Your session could not be verified. Please sign in again.', 'error')
-                    local.remove_session(sid)
+                    session_store.remove_session(sid)
                     session.pop('sid', None)
         elif sid:
-            local.remove_session(sid)
+            session_store.remove_session(sid)
             session.pop('sid', None)
 
     @app.after_request
@@ -126,7 +131,7 @@ def create_app(config=None):
         return item
     def establish(user_id, tokens=None):
         if session.get('sid'):
-            local.remove_session(session['sid'])
+            session_store.remove_session(session['sid'])
         session.clear()
         session['csrf'] = secrets.token_hex(32)
         session['sid'] = secrets.token_urlsafe(32)
@@ -134,7 +139,7 @@ def create_app(config=None):
         payload = {'user_id': user_id, 'expires': time.time()+8*3600}
         if tokens:
             payload.update(access_token=tokens['access_token'], refresh_token=tokens['refresh_token'], token_expires=time.time()+tokens.get('expires_in', 3600))
-        local.save_session(session['sid'], payload)
+        session_store.save_session(session['sid'], payload)
 
     @app.context_processor
     def common():
@@ -191,13 +196,13 @@ def create_app(config=None):
     @app.post('/logout')
     def logout():
         if session.get('sid'):
-            saved = local.get_session(session['sid'])
+            saved = session_store.get_session(session['sid'])
             if saved and saved.get('access_token'):
                 try:
                     cloud_auth('logout', token=saved['access_token'])
                 except (StorageError, ValidationError):
                     pass
-            local.remove_session(session['sid'])
+            session_store.remove_session(session['sid'])
         session.clear()
         return redirect(url_for('login'))
 
