@@ -1,0 +1,21 @@
+topic,difficulty,prompt,option_a,option_b,option_c,option_d,answer,explanation
+  Demo cleanup  ,easy,"  What does ""  item11  "".strip() return?  ",  item11  ,  _item11_  ,  ITEM11  ,  item11!  , a ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item12  "".strip() return?  ",  _item12_  ,  ITEM12  ,  item12!  ,  item12  , d ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item13  "".strip() return?  ",  ITEM13  ,  item13!  ,  item13  ,  _item13_  , c ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item14  "".strip() return?  ",  item14!  ,  item14  ,  _item14_  ,  ITEM14  , b ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item15  "".strip() return?  ",  item15  ,  _item15_  ,  ITEM15  ,  item15!  , a ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item16  "".strip() return?  ",  _item16_  ,  ITEM16  ,  item16!  ,  item16  , d ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item17  "".strip() return?  ",  ITEM17  ,  item17!  ,  item17  ,  _item17_  , c ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item18  "".strip() return?  ",  item18!  ,  item18  ,  _item18_  ,  ITEM18  , b ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item19  "".strip() return?  ",  item19  ,  _item19_  ,  ITEM19  ,  item19!  , a ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item20  "".strip() return?  ",  _item20_  ,  ITEM20  ,  item20!  ,  item20  , d ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item21  "".strip() return?  ",  ITEM21  ,  item21!  ,  item21  ,  _item21_  , c ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item22  "".strip() return?  ",  item22!  ,  item22  ,  _item22_  ,  ITEM22  , b ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item23  "".strip() return?  ",  item23  ,  _item23_  ,  ITEM23  ,  item23!  , a ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item24  "".strip() return?  ",  _item24_  ,  ITEM24  ,  item24!  ,  item24  , d ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item25  "".strip() return?  ",  ITEM25  ,  item25!  ,  item25  ,  _item25_  , c ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item26  "".strip() return?  ",  item26!  ,  item26  ,  _item26_  ,  ITEM26  , b ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item27  "".strip() return?  ",  item27  ,  _item27_  ,  ITEM27  ,  item27!  , a ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item28  "".strip() return?  ",  _item28_  ,  ITEM28  ,  item28!  ,  item28  , d ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item29  "".strip() return?  ",  ITEM29  ,  item29!  ,  item29  ,  _item29_  , c ,  strip() removes leading and trailing whitespace.  
+  demo cleanup  ,easy,"  What does ""  item30  "".strip() return?  ",  item30!  ,  item30  ,  _item30_  ,  ITEM30  , b ,  strip() removes leading and trailing whitespace.  

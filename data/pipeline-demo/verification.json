@@ -1,0 +1,66 @@
+[
+  {
+    "file": "01_valid_arithmetic.csv",
+    "input_rows": 20,
+    "status": "done",
+    "imported": 20,
+    "failed_stage": null,
+    "rejections": 0
+  },
+  {
+    "file": "02_valid_string_slices.csv",
+    "input_rows": 20,
+    "status": "done",
+    "imported": 20,
+    "failed_stage": null,
+    "rejections": 0
+  },
+  {
+    "file": "03_valid_modulo.csv",
+    "input_rows": 20,
+    "status": "done",
+    "imported": 20,
+    "failed_stage": null,
+    "rejections": 0
+  },
+  {
+    "file": "04_clean_whitespace_and_case.csv",
+    "input_rows": 20,
+    "status": "done",
+    "imported": 20,
+    "failed_stage": null,
+    "rejections": 0
+  },
+  {
+    "file": "05_remove_duplicate_prompts.csv",
+    "input_rows": 20,
+    "status": "done",
+    "imported": 15,
+    "failed_stage": null,
+    "rejections": 5
+  },
+  {
+    "file": "06_reject_missing_prompt.csv",
+    "input_rows": 20,
+    "status": "failed",
+    "imported": 0,
+    "failed_stage": "Validate",
+    "rejections": 1
+  },
+  {
+    "file": "07_reject_invalid_difficulty.csv",
+    "input_rows": 20,
+    "status": "failed",
+    "imported": 0,
+    "failed_stage": "Validate",
+    "rejections": 1
+  },
+  {
+    "file": "08_reject_missing_answer_column.csv",
+    "input_rows": 20,
+    "status": "failed",
+    "imported": 0,
+    "failed_stage": "Acquire",
+    "rejections": 0
+  }
+]

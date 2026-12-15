@@ -10,7 +10,7 @@ import psycopg
 def main():
     load_dotenv()
     try:
-        app = create_app()
+        app = create_app({'START_NOTIFICATION_WORKER':False})
         if app.config['DATA_MODE'] != 'supabase':
             raise RuntimeError('Set DATA_MODE=supabase for the cloud preflight.')
         if len(app.config['SECRET_KEY']) < 32:
@@ -26,6 +26,10 @@ def main():
                 'folio_private.auth_sessions','SELECT,INSERT,UPDATE,DELETE')""").fetchone()
             if not privileges[0]:
                 raise RuntimeError('Session-store permissions are missing; apply migration 003.')
+            assessment = db.execute("SELECT has_table_privilege(current_user, 'folio_private.assessment_state','SELECT,UPDATE')").fetchone()
+            if not assessment[0]:
+                raise RuntimeError('Apply migration 004 for assessment storage.')
+            db.execute('SELECT id FROM folio_private.assessment_state WHERE id=1')
         print('PASS: Supabase Auth reachable and private PostgreSQL session table accessible.')
         print('Next: verify schema, instructor/chair isolation, sample counts, and end-to-end workflows on the live URL.')
     except (RuntimeError, StorageError, psycopg.Error, requests.RequestException):

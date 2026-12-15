@@ -1,0 +1,3 @@
+topic,difficulty,prompt,option_a,option_b,option_c,option_d,answer,explanation
+Collections & OOP,easy,Which Python keyword is used to define a class?,def,class,import,return,B,The class keyword defines a class. The def keyword defines a function or method.
+Collections & OOP,easy,"In a typical Python instance method, what does the parameter self refer to?",The parent module,A copy of every object in the program,The Python interpreter,The instance on which the method is called,D,"self is the conventional name for the instance passed to an instance method, allowing access to that object's attributes and methods."

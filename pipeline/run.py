@@ -1,5 +1,8 @@
 """Run with python -m pipeline.run [path.csv]; also used by the web import workflow."""
 import argparse
+import logging
+from folio.generator import ValidationError
+from folio.repository import StorageError
 import json
 from pathlib import Path
 from time import perf_counter
@@ -18,7 +21,12 @@ def run_pipeline(records, repository, user):
         try:
             records = stage.execute(records, context)
         except Exception as problem:
-            entry.update(status='failed', error=str(problem))
+            if isinstance(problem,(ValidationError,StorageError)):
+                message=str(problem)
+            else:
+                logging.getLogger(__name__).exception('Pipeline stage failed')
+                message='This import could not be completed. Please check the file and try again, or contact your instructor.'
+            entry.update(status='failed', error=message)
             error = problem
         else:
             entry['records_out'] = len(records)

@@ -1,0 +1,21 @@
+topic,difficulty,prompt,option_a,option_b,option_c,option_d,answer,explanation
+Demo duplicate removal,easy,What does len(list(range(11))) return?,11,10,12,13,A,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(12))) return?,11,13,14,12,D,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(13))) return?,14,15,13,12,C,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(14))) return?,16,14,13,15,B,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(15))) return?,15,14,16,17,A,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(16))) return?,15,17,18,16,D,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(17))) return?,18,19,17,16,C,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(18))) return?,20,18,17,19,B,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(19))) return?,19,18,20,21,A,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(20))) return?,19,21,22,20,D,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(21))) return?,22,23,21,20,C,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(22))) return?,24,22,21,23,B,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(23))) return?,23,22,24,25,A,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(24))) return?,23,25,26,24,D,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy,What does len(list(range(25))) return?,26,27,25,24,C,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy, WHAT DOES LEN(LIST(RANGE(11))) RETURN? ,11,10,12,13,A,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy, WHAT DOES LEN(LIST(RANGE(12))) RETURN? ,11,13,14,12,D,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy, WHAT DOES LEN(LIST(RANGE(13))) RETURN? ,14,15,13,12,C,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy, WHAT DOES LEN(LIST(RANGE(14))) RETURN? ,16,14,13,15,B,range(n) supplies n integers when n is positive.
+Demo duplicate removal,easy, WHAT DOES LEN(LIST(RANGE(15))) RETURN? ,15,14,16,17,A,range(n) supplies n integers when n is positive.

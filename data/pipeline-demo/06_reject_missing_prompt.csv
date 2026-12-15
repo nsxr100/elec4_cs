@@ -1,0 +1,21 @@
+topic,difficulty,prompt,option_a,option_b,option_c,option_d,answer,explanation
+Demo required fields,easy,"For n = 11, what does (n + 2) * 3 return?",39,17,35,26,A,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 12, what does (n + 2) * 3 return?",18,38,28,42,D,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 13, what does (n + 2) * 3 return?",41,30,45,19,C,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 14, what does (n + 2) * 3 return?",32,48,20,44,B,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 15, what does (n + 2) * 3 return?",51,21,47,34,A,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 16, what does (n + 2) * 3 return?",22,50,36,54,D,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 17, what does (n + 2) * 3 return?",53,38,57,23,C,Parentheses are evaluated before multiplication.
+Demo required fields,easy,,40,60,24,56,B,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 19, what does (n + 2) * 3 return?",63,25,59,42,A,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 20, what does (n + 2) * 3 return?",26,62,44,66,D,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 21, what does (n + 2) * 3 return?",65,46,69,27,C,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 22, what does (n + 2) * 3 return?",48,72,28,68,B,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 23, what does (n + 2) * 3 return?",75,29,71,50,A,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 24, what does (n + 2) * 3 return?",30,74,52,78,D,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 25, what does (n + 2) * 3 return?",77,54,81,31,C,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 26, what does (n + 2) * 3 return?",56,84,32,80,B,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 27, what does (n + 2) * 3 return?",87,33,83,58,A,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 28, what does (n + 2) * 3 return?",34,86,60,90,D,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 29, what does (n + 2) * 3 return?",89,62,93,35,C,Parentheses are evaluated before multiplication.
+Demo required fields,easy,"For n = 30, what does (n + 2) * 3 return?",64,96,36,92,B,Parentheses are evaluated before multiplication.

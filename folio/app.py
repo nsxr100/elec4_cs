@@ -117,6 +117,10 @@ def create_app(config=None):
                 if request.path.startswith('/api/'):
                     return {'error': 'Please sign in.'}, 401
                 return redirect(url_for('login'))
+            if g.user['role'] == 'student' and request.endpoint not in ('learning', 'attempt_page', 'assessment_action', 'student_chat', 'trivia_play', 'trivia_answer', 'learning_report_pdf', 'student_trivia_page'):
+                if request.endpoint == 'dashboard':
+                    return redirect(url_for('learning'))
+                abort(403, 'Student accounts use the Assessments workspace.')
             return view(*args, **kwargs)
         return wrapper
 
@@ -167,7 +171,7 @@ def create_app(config=None):
                         password = clean_text(request.form.get('password'), 'Password', 256)
                         if '@' not in email or len(password) < 8:
                             raise ValidationError('Use a valid email and a password of at least eight characters.')
-                        user = local.register(clean_text(request.form.get('name'), 'Name', 100), email, password) if request.form.get('action') == 'signup' else local.authenticate(email, password)
+                        user = local.register(clean_text(request.form.get('name'), 'Name', 100), email, password, request.form.get('account_role', 'instructor')) if request.form.get('action') == 'signup' else local.authenticate(email, password)
                         if not user:
                             raise ValidationError('Email or password is incorrect.')
                         establish(user['id'])
@@ -181,7 +185,7 @@ def create_app(config=None):
                     password = clean_text(request.form.get('password'), 'Password', 256)
                     if request.form.get('action') == 'signup':
                         name = clean_text(request.form.get('name'), 'Full name', 100)
-                        result = cloud_auth('signup', {'email': email, 'password': password, 'data': {'name': name}})
+                        result = cloud_auth('signup', {'email': email, 'password': password, 'data': {'name': name, 'role': 'student' if request.form.get('account_role') == 'student' else 'instructor'}})
                         if not result.get('access_token'):
                             flash('Check your confirmation email, then return here to sign in.', 'success')
                             return redirect(url_for('login'))
@@ -298,7 +302,7 @@ def create_app(config=None):
                 flash(f'Imported {len(new_rows)} questions. All rows were validated before saving.', 'success')
                 return redirect(url_for('bank'))
             except (ValidationError, StorageError, UnicodeError, csv.Error) as problem:
-                error = str(problem)
+                error = 'Save the CSV as UTF-8, then try again.' if isinstance(problem, UnicodeError) else ('The CSV has an invalid row or quote. Use the formatter to check it.' if isinstance(problem, csv.Error) else str(problem))
         return render_template('import.html', error=error), 400 if error else 200
 
     @app.get('/bank/export.csv')
@@ -423,6 +427,15 @@ def create_app(config=None):
         if request.path.startswith('/api/'):
             return {'error': 'Something went wrong. Your saved work has not been changed.'}, 500
         return render_template('error.html', title='Something went wrong', message='Please try again. Your saved tests have not been changed.'), 500
+
+    from .assessments import register_assessments
+    register_assessments(app, protected, data_dir)
+    if not app.testing and app.config.get('START_NOTIFICATION_WORKER', True):
+        from .mail_worker import start_worker
+        app.extensions['notification_stop'] = start_worker(app.extensions['assessment_store'])
+
+    from .exports import register_exports
+    register_exports(app, protected)
 
     from .api import register_api
     register_api(app, protected)

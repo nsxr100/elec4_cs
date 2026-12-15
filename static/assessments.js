@@ -1,0 +1,6 @@
+for (const el of document.querySelectorAll('[data-date]')) el.textContent=new Date(Number(el.dataset.date)*1000).toLocaleString();
+const assign=document.querySelector('.assessment-form');
+assign?.addEventListener('submit',()=>{document.querySelector('#due-utc').value=new Date(document.querySelector('#due-local').value).toISOString();});
+for (const form of document.querySelectorAll('[data-release]')) form.addEventListener('submit',e=>{if(!confirm('Close this assessment, end active attempts and release all feedback?')) e.preventDefault();});
+const chat=document.querySelector('#study-chat');
+chat?.addEventListener('submit',async e=>{e.preventDefault(); const button=chat.querySelector('button'), output=document.querySelector('#chat-answer'); button.disabled=true; output.textContent='Preparing study guidance…'; try {const res=await fetch('/api/student/chat',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':chat.elements.csrf.value},body:JSON.stringify({question:chat.elements.question.value})}); const data=await res.json(); if(!res.ok)throw Error(data.error||'Could not contact the guide.'); output.textContent=data.answer;}catch(error){output.textContent=error.message;}finally{button.disabled=false;}});

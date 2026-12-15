@@ -21,3 +21,19 @@ services:
         sync: false
       - key: SESSION_DATABASE_URL
         sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: GMAIL_CLIENT_ID
+        sync: false
+      - key: GMAIL_CLIENT_SECRET
+        sync: false
+      - key: GMAIL_REFRESH_TOKEN
+        sync: false
+      - key: GMAIL_SENDER
+        sync: false
+      - key: NOTIFICATION_MAIL_MODE
+        value: disabled
+      - key: APP_ORIGIN
+        sync: false

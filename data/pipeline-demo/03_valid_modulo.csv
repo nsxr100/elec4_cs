@@ -1,0 +1,21 @@
+topic,difficulty,prompt,option_a,option_b,option_c,option_d,answer,explanation
+Demo operators,easy,What is the remainder of 11 % 7 in Python?,4,5,6,0,A,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 12 % 7 in Python?,6,0,1,5,D,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 13 % 7 in Python?,1,2,6,0,C,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 14 % 7 in Python?,3,0,1,2,B,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 15 % 7 in Python?,1,2,3,4,A,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 16 % 7 in Python?,3,4,5,2,D,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 17 % 7 in Python?,5,6,3,4,C,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 18 % 7 in Python?,0,4,5,6,B,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 19 % 7 in Python?,5,6,0,1,A,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 20 % 7 in Python?,0,1,2,6,D,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 21 % 7 in Python?,2,3,0,1,C,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 22 % 7 in Python?,4,1,2,3,B,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 23 % 7 in Python?,2,3,4,5,A,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 24 % 7 in Python?,4,5,6,3,D,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 25 % 7 in Python?,6,0,4,5,C,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 26 % 7 in Python?,1,5,6,0,B,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 27 % 7 in Python?,6,0,1,2,A,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 28 % 7 in Python?,1,2,3,0,D,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 29 % 7 in Python?,3,4,1,2,C,The modulo operator returns the remainder after division by seven.
+Demo operators,easy,What is the remainder of 30 % 7 in Python?,5,2,3,4,B,The modulo operator returns the remainder after division by seven.

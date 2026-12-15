@@ -17,7 +17,7 @@ async function showRuns() {
     for (const value of [stage.name, stage.status, stage.records_in, stage.records_out, stage.milliseconds]) {const td = document.createElement('td'); td.textContent = value; tr.append(td);}
     document.querySelector('#pipeline-stages').append(tr);
   }
-  document.querySelector('#pipeline-errors').textContent = JSON.stringify({status: run.status, summary: run.summary, rejected: run.rejected}, null, 2);
+  const results = document.querySelector('#pipeline-errors'); results.replaceChildren(); const summary = document.createElement('p'); summary.textContent = run.status === 'done' ? `Import finished: ${run.summary?.imported || 0} questions saved.` : 'Import stopped. Fix the issues below and try again.'; results.append(summary); const list = document.createElement('ul'); for (const rejected of run.rejected || []) { const li = document.createElement('li'); li.textContent = `Row ${rejected.row}: ${rejected.reason}`; list.append(li); } for (const stage of run.stages.filter(s => s.status === 'failed')) { const li = document.createElement('li'); li.textContent = `${stage.name}: ${stage.error || 'Please check the file and retry.'}`; list.append(li); } results.append(list);
 }
 async function action(button, job) {
   button.disabled = true; message.textContent = 'Working…';

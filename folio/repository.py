@@ -64,14 +64,14 @@ class LocalRepository:
             rows = [json.loads(r[0]) for r in db.execute("select payload from documents where collection='profiles'")]
         return next((p for p in rows if p['email'].casefold() == email.casefold() and p.get('password_hash') and check_password_hash(p['password_hash'], password)), None)
 
-    def register(self, name, email, password):
+    def register(self, name, email, password, role="instructor"):
         from werkzeug.security import generate_password_hash
         with self.connect() as db:
             db.execute('create table if not exists local_accounts(email text primary key, profile_id text not null)')
             identity = str(uuid.uuid4())
             try:
                 db.execute('insert into local_accounts values (?,?)', (email.casefold(), identity))
-                profile = {'id': identity, 'owner_id': identity, 'name': name, 'email': email.casefold(), 'role': 'instructor', 'password_hash': generate_password_hash(password)}
+                profile = {'id': identity, 'owner_id': identity, 'name': name, 'email': email.casefold(), 'role': role if role in ('student', 'instructor') else 'student', 'password_hash': generate_password_hash(password)}
                 db.execute("insert into documents values ('profiles',?,?,?)", (identity, identity, json.dumps(profile)))
             except sqlite3.IntegrityError as error:
                 raise StorageError('This email is already registered.', 409) from error

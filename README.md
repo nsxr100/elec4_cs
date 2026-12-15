@@ -231,3 +231,7 @@ OpenAI Codex assisted with the application foundation, requirements audit, code,
 | Kyerbie Adam Bautista | nsxr100 (existing account) | Project owner; personally review and explain AI-assisted changes |
 
 See [collaboration guide](docs/GITHUB.md), [presentation outline](docs/PRESENTATION.md), and [slides](docs/presentation.html). Speaking parts and personal contributions must be completed by the members themselves.
+
+## Student assessments update
+
+Student accounts, timed assignments, performance feedback, Gmail notifications, Groq study guidance, interactive trivia, CSV formatter and PDF downloads are documented in [the implementation and deployment guide](docs/STUDENT-ASSESSMENTS.md). Apply migration 004 before deploying this release.
