@@ -226,7 +226,7 @@ OpenAI Codex assisted with the application foundation, requirements audit, code,
 
 | Name | GitHub username | Actual contribution |
 |---|---|---|
-| James Patrick Cabaluna | To supply | To record after personal worke |
+| James Patrick Cabaluna | To supply | To record after personal work |
 | Carl Justen Earl Sison | To supply | To record after personal work |
 | Kyerbie Adam Bautista | nsxr100 (existing account) | Project owner; personally review and explain AI-assisted changes |
 
